@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi">
+<head>
+{{head}}
+</head>
+<body data-page="products">
+  {{header}}
+
+  <main id="main">
+    <!-- ===== Banner trượt các danh mục ===== -->
+    {{hero}}
+
+    <!-- ===== Lọc theo danh mục + lưới món + phân trang ===== -->
+    <section class="section section--list" aria-labelledby="h-list">
+      <div class="wrap">
+        <div class="listhead">
+          <h1 id="h-list">{{h1}}</h1>
+          <p class="count">{{count}}</p>
+        </div>
+        <nav class="chips" aria-label="Lọc theo danh mục">{{chips}}</nav>
+        <ul class="pgrid" data-grid data-cat="{{cat}}">{{grid}}</ul>
+        <nav class="pager" data-pager aria-label="Phân trang">{{pager}}</nav>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+
+  {{scripts}}
+  {{gsapScripts}}
+  <script src="assets/js/hieu-ung-san-pham.js?v={{v}}"></script>
+</body>
+</html>

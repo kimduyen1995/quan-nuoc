@@ -1,0 +1,80 @@
+/* =========================================================
+   TRANG LIÊN HỆ: ảnh cửa hàng | thông tin + nút liên hệ, (chi nhánh), bản đồ
+   Màu/font lấy từ biến :root của website; giá trị sau dấu phẩy chỉ là dự phòng.
+   ========================================================= */
+.lh { padding-block: clamp(32px, 5vw, 56px) clamp(56px, 8vw, 96px); }
+.lh__head { margin-bottom: clamp(24px, 4vw, 40px); }
+.lh__head h1 { margin: 0; font-family: var(--display, inherit); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; color: var(--brand-dark, var(--ink, #222)); }
+.lh__intro { margin: 12px 0 0; max-width: 60ch; color: var(--ink-soft, #555); }
+
+/* ---------- Ảnh + thông tin ---------- */
+.lh__main { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.lh__main--solo { grid-template-columns: minmax(0, 720px); }
+.lh__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius, 0); background: var(--tint, #eee); }
+.lh__info { display: grid; gap: 22px; justify-items: start; min-width: 0; }
+.lh__info h2 { margin: 0; font-family: var(--display, inherit); font-size: clamp(1.4rem, 2.6vw, 1.9rem); line-height: 1.2; color: var(--brand-dark, var(--ink, #222)); }
+
+.lh__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.lh__list li { display: flex; gap: 14px; align-items: flex-start; }
+.lh__list svg {
+  width: 40px; height: 40px; padding: 10px; flex: none; border-radius: 50%;
+  color: var(--brand, #2b7a4b); background: color-mix(in srgb, var(--brand, #2b7a4b) 12%, transparent);
+}
+.lh__list span { min-width: 0; overflow-wrap: anywhere; padding-top: 1px; }
+.lh__list b { display: block; font-size: .875rem; font-weight: 500; color: var(--ink-soft, #555); }
+.lh__list address { font-style: normal; }
+.lh__list a { color: var(--ink, #222); font-weight: 600; text-decoration: none; }
+.lh__list a:hover { color: var(--brand-deep, var(--brand, #2b7a4b)); text-decoration: underline; }
+
+.lh__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.lh__btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 20px;
+  border: 1.5px solid var(--brand, #2b7a4b); border-radius: var(--radius-btn, 999px);
+  color: var(--brand-deep, var(--brand, #2b7a4b)); background: transparent; font-weight: 600; text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.lh__btn:hover { background: color-mix(in srgb, var(--brand, #2b7a4b) 10%, transparent); }
+.lh__btn--main { background: var(--brand, #2b7a4b); color: #fff; }
+.lh__btn--main:hover { background: var(--brand-deep, var(--brand, #2b7a4b)); }
+.lh__btn:focus-visible, .lh__branch-map:focus-visible, .lh__dir a:focus-visible { outline: 3px solid var(--brand, #2b7a4b); outline-offset: 3px; }
+.lh__note { margin: 0; font-size: .875rem; color: var(--ink-soft, #555); }
+
+/* ---------- Nhiều chi nhánh ---------- */
+.lh__branches { margin-top: clamp(40px, 6vw, 64px); }
+.lh__branches h2 { margin: 0 0 18px; font-family: var(--display, inherit); font-size: clamp(1.3rem, 2.4vw, 1.7rem); color: var(--brand-dark, var(--ink, #222)); }
+.lh__branches ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.lh__branch {
+  display: grid; gap: 6px; align-content: start; padding: 20px; background: var(--surface, #fff);
+  border: 1px solid var(--line, #ddd); border-top: 4px solid var(--line, #ddd); transition: border-color .15s;
+}
+.lh__branch[aria-current="true"] { border-top-color: var(--brand, #2b7a4b); }
+.lh__branch h3 { margin: 0 0 2px; font-size: 1.05rem; }
+.lh__branch address { font-style: normal; color: var(--ink-soft, #555); }
+.lh__branch p { margin: 0; display: flex; gap: 8px; align-items: center; font-size: .95rem; }
+.lh__branch p svg { width: 16px; height: 16px; flex: none; color: var(--brand, #2b7a4b); }
+.lh__branch p a { color: inherit; font-weight: 600; }
+.lh__branch-map { display: inline-flex; gap: 6px; align-items: center; margin-top: 8px; color: var(--brand-deep, var(--brand, #2b7a4b)); font-weight: 600; }
+.lh__branch-map svg { width: 18px; height: 18px; }
+
+/* ---------- Bản đồ ---------- */
+.lh__map { margin-top: clamp(40px, 6vw, 64px); background: var(--tint, #eee); scroll-margin-top: calc(var(--head-h, 0px) + 16px); }
+.lh__map iframe { display: block; width: 100%; height: clamp(300px, 40vw, 440px); border: 0; }
+.lh__dir { margin: 16px 0 0; text-align: center; }
+.lh__dir a { display: inline-flex; gap: 8px; align-items: center; color: var(--brand-deep, var(--brand, #2b7a4b)); }
+.lh__dir svg { flex: none; }
+
+/* ---------- Điện thoại: thông tin lên trước ảnh, nút đầy hàng ---------- */
+@media (max-width: 760px) {
+  .lh__main { grid-template-columns: minmax(0, 1fr); }
+  .lh__img { order: 2; }
+  .lh__info, .lh__btns { justify-items: stretch; width: 100%; }
+  .lh__btns { display: grid; grid-template-columns: 1fr 1fr; }
+  .lh__btn--main { grid-column: 1 / -1; }
+  .lh__map iframe { height: 320px; }
+  .lh__dir { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .lh__btn, .lh__branch { transition: none; } }
+
+/* Tươi Mát: nút Zalo dùng màu vàng sữa bắp giống các nút đặt món khác */
+.lh__btn--main { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.lh__btn--main:hover { background: #F7D46A; border-color: #F7D46A; color: var(--ink); }

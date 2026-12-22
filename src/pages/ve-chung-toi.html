@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+{{head}}
+</head>
+<body data-page="about">
+  {{header}}
+
+  <main id="main" class="about">
+    <div class="wrap">
+      <h1 class="about__title">Về chúng tôi</h1>
+
+      <!-- Hàng 1: chữ trái, ảnh dạng slide phải -->
+      <section class="about__row" aria-labelledby="h-online">
+        <div class="about__text">
+          <h2 id="h-online">Quán nước phục vụ online</h2>
+          <p>{{siteName}} không có bàn ghế. Toàn bộ góc bếp dành cho việc pha chế, để mỗi ly đến tay bạn còn lạnh và đúng vị như vừa pha.</p>
+          <p>Bạn nhắn Zalo hoặc gọi điện, quán pha ngay khi nhận đơn và gửi người giao trong khu vực Quận 1, Quận 4, Quận 7, Nhà Bè.</p>
+          <a class="btn btn--order" href="{{zalo}}" target="_blank" rel="noopener">{{zaloIcon}}Nhắn Zalo đặt món</a>
+        </div>
+        <div class="shots" data-slider aria-roledescription="carousel" aria-label="Hình ảnh quán">
+          <figure class="shot is-on" data-slide><img src="assets/img/gen/quay-pha-che.svg" alt="Các ly nước xếp trên quầy pha chế" width="1200" height="900"></figure>
+          <figure class="shot" data-slide><img src="assets/img/gen/giao-hang.svg" alt="Túi giao hàng có hai ly nước" width="1200" height="900" loading="lazy"></figure>
+          <figure class="shot" data-slide><img src="assets/img/gen/nguyen-lieu.svg" alt="Rau má, bắp, bơ và dừa tươi" width="1200" height="900" loading="lazy"></figure>
+          <div class="shots__ctrl">
+            <button type="button" class="round" data-prev aria-label="Ảnh trước">{{prevIcon}}</button>
+            <button type="button" class="round" data-next aria-label="Ảnh sau">{{nextIcon}}</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hàng 2: ảnh trái, chữ phải -->
+      <section class="about__row about__row--flip" aria-labelledby="h-source">
+        <figure class="about__img"><img src="assets/img/gen/nguyen-lieu.svg" alt="Rau má, bắp, bơ và dừa tươi" width="1200" height="900" loading="lazy"></figure>
+        <div class="about__text">
+          <h2 id="h-source">Nguyên liệu đầu vào ngon nhất</h2>
+          <p>Chúng tôi chọn những nguyên liệu đầu vào ngon nhất, chất lượng nhất cho khách hàng: trà Phúc Long, kem béo Rich, bột matcha Nhật, mủ dừa Bến Tre.</p>
+          <p>Rau má, bắp, bơ mua mỗi sáng ở chợ đầu mối. Sữa hạt nấu tại quán theo mẻ nhỏ, không dùng chất bảo quản.</p>
+          <a class="more" href="san-pham.html">Xem nguyên liệu từng món</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  {{footer}}
+
+  {{scripts}}
+</body>
+</html>

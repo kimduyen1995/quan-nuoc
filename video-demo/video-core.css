@@ -1,0 +1,40 @@
+/* VIDEO CORE – khung, cảnh, hiệu ứng cơ bản, bảng điều khiển. Màu/font lấy từ biến --* do từng mẫu đặt. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { background: #1b2233; font-family: var(--body); color: var(--ink); overflow: hidden; display: grid; place-items: center; }
+body.rec { background: #000; }
+.viewport { position: relative; }
+.stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; }
+
+/* Cảnh: chỉ cảnh .on hiện; cảnh đầu (.instant) hiện ngay để khung hình đầu video không trống */
+.scene { position: absolute; inset: 0; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; }
+.scene.on { visibility: visible; opacity: 1; transition: opacity .45s ease; }
+.scene.instant { transition: none; }
+
+/* Hiệu ứng vào: gắn class .anim + animation-name + animation-delay (inline) cho từng phần tử.
+   Lưu ý: phần tử có animation đổi transform thì đừng đặt transform để canh vị trí (dùng left/right/text-align). */
+.anim { animation-fill-mode: both; animation-duration: .75s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+@keyframes up    { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: none; } }
+@keyframes down  { from { opacity: 0; transform: translateY(-60px); } to { opacity: 1; transform: none; } }
+@keyframes pop   { 0% { opacity: 0; transform: scale(.4); } 70% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes left  { from { opacity: 0; transform: translateX(-110px); } to { opacity: 1; transform: none; } }
+@keyframes right { from { opacity: 0; transform: translateX(110px); } to { opacity: 1; transform: none; } }
+@keyframes spin  { to { transform: rotate(360deg); } }
+@keyframes bob   { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 75%, transparent); } 50% { box-shadow: 0 0 0 26px transparent; } }
+
+.progress { position: absolute; top: 18px; left: 36px; right: 36px; display: flex; gap: 8px; z-index: 30; }
+.progress span { flex: 1; height: 7px; border-radius: 7px; background: rgba(255,255,255,.3); overflow: hidden; mix-blend-mode: difference; }
+.progress span i { display: block; height: 100%; background: #fff; transform-origin: 0 0; transform: scaleX(0); }
+
+/* Bảng điều khiển: không nằm trong video */
+.panel { position: fixed; right: 20px; top: 20px; width: 300px; background: #fff; border-radius: 16px; padding: 18px; box-shadow: 0 10px 40px rgba(0,0,0,.35); font: 14px/1.5 system-ui, sans-serif; color: #152033; z-index: 100; }
+.panel h3 { font-size: 17px; margin-bottom: 6px; }
+.panel p { color: #54607A; margin-bottom: 10px; }
+.panel button { display: block; width: 100%; margin-top: 8px; min-height: 40px; border-radius: 999px; border: 2px solid #0066FF; background: #fff; color: #0052CC; font: 700 14px/1 system-ui, sans-serif; cursor: pointer; }
+.panel button.primary { background: #0066FF; color: #fff; }
+.panel button:disabled { opacity: .5; cursor: wait; }
+.panel .status { margin-top: 10px; font-weight: 600; color: #0052CC; min-height: 21px; }
+body.rec .panel, body.clean .panel { display: none; }
+@media (max-width: 900px) { .panel { left: 10px; right: 10px; top: auto; bottom: 10px; width: auto; } .panel p { display: none; } }

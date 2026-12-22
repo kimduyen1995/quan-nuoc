@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+    <rect width="400" height="500" fill="#eff4d8"/>
+    <ellipse cx="200" cy="484" rx="92" ry="10" fill="#000" opacity=".08"/>
+    <defs><clipPath id="cl-dua-dam"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#C7A27A" stroke="#957a5c" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-dua-dam)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 178.0 H400 V500 H0 Z" fill="#F7F3E8"/><rect x="156" y="440" width="24" height="24" rx="5" fill="#FFF6D6" opacity=".75" transform="rotate(12 168 452)"/><rect x="190" y="452" width="24" height="24" rx="5" fill="#FFF6D6" opacity=".75" transform="rotate(-10 202 464)"/><rect x="224" y="442" width="24" height="24" rx="5" fill="#FFF6D6" opacity=".75" transform="rotate(20 236 454)"/><rect x="206" y="418" width="24" height="24" rx="5" fill="#FFF6D6" opacity=".75" transform="rotate(5 218 430)"/><rect x="170" y="414" width="24" height="24" rx="5" fill="#FFF6D6" opacity=".75" transform="rotate(-18 182 426)"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><path d="M0 166 H400 V206 Q300 214 200 204 T0 208 Z" fill="#FBF7EC"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg>

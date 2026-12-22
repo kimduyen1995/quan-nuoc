@@ -1,0 +1,7 @@
+thiết kế trang web cho một quán nước
+1. Trang "Home", layout: home_1.jpg, home_2.jpg
+2. Trang "Về chúng tôi", layout: about-us.jpg
+3. Trang "Sản phẩm", layout: product.jpg
+Phần banner thể hiện các loại danh mục sản phẩm, banner dạng slide tự trượt.
+Các phần footer , header ở mỗi trang sẽ giống nhau. Các trang đều có icon zalo, điện thoại, facebook.
+Để show chi tiết sản phẩm thì hiện popup, layout: popup.jpg

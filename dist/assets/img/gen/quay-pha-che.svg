@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900">
+    <rect width="1200" height="900" fill="#DDEFD8"/>
+    <circle cx="980" cy="170" r="110" fill="#fff" opacity=".35"/>
+    <rect y="760" width="1200" height="140" fill="#12452A"/>
+    <rect y="752" width="1200" height="16" fill="#F3C341"/>
+    <svg x="70" y="484.5" width="230" height="287.5" viewBox="0 0 400 500"><defs><clipPath id="cl-qp-0"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#D9455F" stroke="#a33447" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-qp-0)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 390.6 Q100 380.6 200 389.6 T400 386.6 V500 H0 Z" fill="#D9455F"/><path d="M0 178.0 H400 V500 H0 Z" fill="#F2B8C2"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><rect x="0" y="178" width="400" height="24" fill="#f9dfe4"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg><svg x="280" y="434.5" width="270" height="337.5" viewBox="0 0 400 500"><defs><clipPath id="cl-qp-1"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#8A5A36" stroke="#684429" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-qp-1)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 178.0 H400 V500 H0 Z" fill="#D2A676"/><path d="M0 418 Q100 410 200 420 T400 414 V500 H0 Z" fill="#896c4d"/><ellipse cx="160" cy="440" rx="9" ry="4.5" fill="#54422f" transform="rotate(20 160 440)"/><ellipse cx="186" cy="452" rx="9" ry="4.5" fill="#54422f" transform="rotate(-15 186 452)"/><ellipse cx="214" cy="438" rx="9" ry="4.5" fill="#54422f" transform="rotate(30 214 438)"/><ellipse cx="240" cy="450" rx="9" ry="4.5" fill="#54422f" transform="rotate(0 240 450)"/><ellipse cx="172" cy="462" rx="9" ry="4.5" fill="#54422f" transform="rotate(10 172 462)"/><ellipse cx="204" cy="464" rx="9" ry="4.5" fill="#54422f" transform="rotate(-25 204 464)"/><ellipse cx="230" cy="466" rx="9" ry="4.5" fill="#54422f" transform="rotate(15 230 466)"/><ellipse cx="150" cy="455" rx="9" ry="4.5" fill="#54422f" transform="rotate(-30 150 455)"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><rect x="0" y="178" width="400" height="24" fill="#ebd7c1"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg><svg x="445" y="384.5" width="310" height="387.5" viewBox="0 0 400 500"><defs><clipPath id="cl-qp-2"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#F3C341" stroke="#b69231" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-qp-2)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 178.0 H400 V500 H0 Z" fill="#3E9B4F"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><path d="M0 168 H400 V206 Q362 206 356 240 Q350 262 340 236 Q330 206 292 212 Q254 218 250 262 Q246 284 236 252 Q224 216 186 214 Q152 212 146 246 Q140 268 128 236 Q118 208 0 208 Z" fill="#F6F2E2"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg><svg x="650" y="434.5" width="270" height="337.5" viewBox="0 0 400 500"><defs><clipPath id="cl-qp-3"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#2E6B2F" stroke="#235023" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-qp-3)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 390.6 Q100 380.6 200 389.6 T400 386.6 V500 H0 Z" fill="#F7D46A"/><path d="M0 316.1 Q100 306.1 200 315.1 T400 312.1 V500 H0 Z" fill="#F3C341"/><path d="M0 178.0 H400 V500 H0 Z" fill="#78A43F"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><rect x="0" y="178" width="400" height="24" fill="#c2d6a9"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg><svg x="880" y="484.5" width="230" height="287.5" viewBox="0 0 400 500"><defs><clipPath id="cl-qp-4"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#E07A2E" stroke="#a85c23" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-qp-4)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 178.0 H400 V500 H0 Z" fill="#F5B841"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><rect x="0" y="178" width="400" height="24" fill="#fbdfaa"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg>
+    </svg>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+<head>
+{{head}}
+</head>
+<body data-page="home">
+  {{header}}
+
+  <main id="main">
+    <h1 class="sr">{{siteName}}: trà sữa, sữa hạt, rau má, sinh tố giao tận nơi</h1>
+
+    <!-- ===== Banner toàn màn hình: mỗi slide là một danh mục, tự trượt ===== -->
+    {{hero}}
+
+    <!-- ===== Danh mục sản phẩm (GSAP, hieu-ung-trang-chu.js)
+         Máy tính: 4 dải ngang, rê chuột/tab tới dải nào thì dải đó mở rộng.
+         Điện thoại: vuốt ngang từng thẻ. Cuộn tới: thẻ trượt lên, nước trong ly dâng. ===== -->
+    <section class="section section--cats" aria-labelledby="h-cats">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="h-cats">Danh mục sản phẩm</h2>
+        </div>
+        <ul class="cpanels" data-cpanels>
+        {{catPanels}}
+        </ul>
+        <div class="cdots" role="group" aria-label="Chọn danh mục">{{catDots}}</div>
+      </div>
+    </section>
+
+    <!-- ===== Sản phẩm nổi bật: bấm vào ly để xem nguyên liệu ===== -->
+    <section class="section" aria-labelledby="h-hot">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="h-hot">Sản phẩm nổi bật</h2>
+          <a class="more" href="san-pham.html">Xem tất cả thức uống</a>
+        </div>
+        <ul class="pgrid pgrid--4">{{hotList}}</ul>
+      </div>
+    </section>
+
+    <!-- ===== Nguyên liệu đầu vào: dải logo cuộn ngang ===== -->
+    <section class="section section--tint" aria-labelledby="h-supply">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="h-supply">Nguyên liệu đầu vào</h2>
+          <p>Quán mua nguyên liệu từ những nơi này, có hoá đơn rõ nguồn gốc.</p>
+        </div>
+        <div class="supply" data-scroller>
+          <ul class="supply__track" data-track>{{suppliers}}</ul>
+          <div class="supply__nav">
+            <button type="button" class="round" data-prev aria-label="Xem nguyên liệu trước">{{prevIcon}}</button>
+            <button type="button" class="round" data-next aria-label="Xem thêm nguyên liệu">{{nextIcon}}</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Con số ===== -->
+    <section class="stats" aria-label="Tươi Mát qua con số">
+      <div class="wrap stats__in">{{stats}}</div>
+    </section>
+
+    <!-- ===== Phạm vi giao hàng: bản đồ + khu vực ===== -->
+    <section class="section" aria-labelledby="h-area">
+      <div class="wrap area">
+        <div class="area__map">
+          <iframe src="{{mapSrc}}" title="Bản đồ vị trí quán {{siteName}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="area__text">
+          <h2 id="h-area">Phạm vi giao hàng</h2>
+          <p>Giao hàng quanh các khu vực:</p>
+          <ul class="area__list">{{areas}}</ul>
+          <p class="area__note">Nước được đóng ly có nắp dán kín, để trong túi giữ lạnh, tới tay bạn trong 20–60 phút tuỳ khu vực.</p>
+          <div class="area__cta">
+            <a class="btn btn--order" href="{{zalo}}" target="_blank" rel="noopener">{{zaloIcon}}Nhắn Zalo đặt món</a>
+            <a class="more" href="chinh-sach.html#giao-hang">Xem phí giao từng khu vực</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {{footer}}
+
+  {{scripts}}
+  {{gsapScripts}}
+  <script src="assets/js/hieu-ung-trang-chu.js?v={{v}}"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+    <rect width="400" height="500" fill="#e7eed1"/>
+    <ellipse cx="200" cy="484" rx="92" ry="10" fill="#000" opacity=".08"/>
+    <defs><clipPath id="cl-bo-gia-dua"><path d="M110 150 H290 L263 462 Q262 476 248 476 H152 Q138 476 137 462 Z"/></clipPath></defs>
+    <rect x="206" y="24" width="20" height="300" rx="10" fill="#5E7F2A" stroke="#475f20" stroke-width="2" transform="rotate(11 216 174)"/>
+    <g clip-path="url(#cl-bo-gia-dua)">
+      <rect x="0" y="130" width="400" height="370" fill="#fff" opacity=".45"/>
+      <path d="M0 178.0 H400 V500 H0 Z" fill="#A9C25A"/><rect x="148" y="262" width="44" height="44" rx="10" fill="#fff" opacity=".32" transform="rotate(-12 170 284)"/>
+      <rect x="212" y="318" width="40" height="40" rx="10" fill="#fff" opacity=".28" transform="rotate(18 232 338)"/><rect x="0" y="146" width="400" height="58" fill="#FFF8E6"/><rect x="150" y="156" width="26" height="8" rx="4" fill="#fff" stroke="#E2D4B4" stroke-width="2" transform="rotate(-20 163 160)"/><rect x="196" y="166" width="26" height="8" rx="4" fill="#fff" stroke="#E2D4B4" stroke-width="2" transform="rotate(15 209 170)"/><rect x="240" y="152" width="26" height="8" rx="4" fill="#fff" stroke="#E2D4B4" stroke-width="2" transform="rotate(-8 253 156)"/><rect x="176" y="182" width="26" height="8" rx="4" fill="#fff" stroke="#E2D4B4" stroke-width="2" transform="rotate(30 189 186)"/><rect x="222" y="186" width="26" height="8" rx="4" fill="#fff" stroke="#E2D4B4" stroke-width="2" transform="rotate(-25 235 190)"/><rect x="262" y="172" width="26" height="8" rx="4" fill="#fff" stroke="#E2D4B4" stroke-width="2" transform="rotate(10 275 176)"/>
+    </g>
+    <rect x="96" y="136" width="208" height="24" rx="12" fill="#fff" opacity=".94"/>
+    <path d="M126 176 L146 452" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/></svg>

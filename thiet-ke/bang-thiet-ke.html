@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bảng thiết kế Tươi Mát</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Coiny&family=Lexend:wght@300;400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F2F7F1;      /* đá bào: trắng pha xanh rất nhạt */
+    --surface: #FFFFFF;
+    --ink: #17321F;        /* xanh lá đậm như lá rau má già */
+    --ink-soft: #4E6656;
+    --brand: #3FA34D;      /* nước rau má */
+    --brand-deep: #23793A; /* link, chữ nhỏ trên nền trắng */
+    --brand-dark: #12452A; /* footer */
+    --accent: #F3C341;     /* sữa bắp */
+    --tint: #DDEFD8;       /* nền khối nhạt */
+    --line: #CFE2CB;
+    /* màu từng ly, dùng cho slide và nền ảnh sản phẩm */
+    --c-matcha: #8DB255; --c-gaolut: #CFA97E; --c-rauma: #4FAE5A; --c-trasua: #B98058; --c-bo: #B9CF6A;
+    --display: 'Coiny', system-ui, sans-serif;
+    --body: 'Lexend', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 300 16px/1.6 var(--body); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; margin: 0; }
+  h1 { font-size: clamp(30px, 4.4vw, 46px); color: var(--brand-dark); }
+  h2 { font-size: 26px; margin: 56px 0 16px; color: var(--brand-dark); }
+  .lead { color: var(--ink-soft); max-width: 68ch; margin-top: 10px; }
+  .note { font-size: 14px; color: var(--ink-soft); margin-top: 8px; max-width: 75ch; }
+  .note b, .lead b { color: var(--ink); font-weight: 500; }
+  ul.note { padding-left: 18px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .sw i { display: block; height: 84px; background: var(--c); }
+  .sw div { padding: 10px 12px; font-size: 14px; }
+  .sw b { display: block; font-weight: 500; }
+  .sw code { color: var(--ink-soft); font-family: var(--body); font-size: 13px; }
+  .cups { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .cups span { padding: 8px 14px; border-radius: 999px; background: var(--c); color: #fff; font-size: 14px; font-weight: 500; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+
+  .type { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: grid; gap: 16px; }
+  .t-hero { font-family: var(--display); font-size: clamp(40px, 7vw, 84px); line-height: .98; color: var(--brand-dark); letter-spacing: -.01em; }
+  .t-h2 { font-family: var(--display); font-size: 32px; }
+  .t-body { max-width: 62ch; }
+  .t-meta { font-size: 13px; color: var(--ink-soft); }
+
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 500; border: 2px solid var(--brand-deep); }
+  .btn--p { background: var(--brand-deep); color: #fff; }
+  .btn--g { color: var(--brand-deep); }
+  .btn--y { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+  .chip { padding: 7px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); font-size: 14px; }
+  .chip--on { background: var(--brand-dark); color: #fff; border-color: var(--brand-dark); }
+  .pcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 20px; }
+  @media (max-width: 760px) { .pcards { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; } }
+  .pcard { cursor: pointer; }
+  .pcard .img { aspect-ratio: 4/5; border-radius: 999px 999px 18px 18px; background: var(--bg); display: grid; place-items: end center; overflow: hidden; }
+  .pcard svg { width: 68%; height: auto; display: block; transform-origin: 50% 100%; transition: transform .35s ease; }
+  .pcard:hover svg { transform: translateY(-4px) rotate(-3deg); }
+  @media (prefers-reduced-motion: reduce) { .pcard svg { transition: none; } }
+  .pcard b { display: block; font-family: var(--display); font-weight: 400; font-size: 19px; margin-top: 10px; line-height: 1.15; }
+  .pcard small { color: var(--ink-soft); }
+
+  .pages { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .page { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+  .page > h3 { font-size: 19px; margin: 2px 2px 4px; color: var(--brand-dark); }
+  .page > p { font-size: 12.5px; color: var(--ink-soft); margin: 0 2px 10px; line-height: 1.45; }
+  .frame { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--paper); font-size: 11px; line-height: 1.3; }
+  .b { display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; margin: 6px; border-radius: 6px; background: var(--tint); color: var(--ink-soft); min-height: 26px; }
+  .b--nav { margin: 0; border-radius: 0; background: var(--surface); border-bottom: 1px solid var(--line); justify-content: space-between; color: var(--brand-deep); font-weight: 500; }
+  .b--hero { margin: 0; border-radius: 0; min-height: 120px; background: var(--c-rauma); color: #fff; font-weight: 500; flex-direction: column; gap: 6px; }
+  .b--hero small { opacity: .85; font-weight: 300; }
+  .b--stat { background: var(--accent); color: var(--ink); font-weight: 500; }
+  .b--foot { margin: 0; border-radius: 0; background: var(--brand-dark); color: #CFE8D3; min-height: 44px; }
+  .b--title { background: none; color: var(--brand-dark); font-weight: 500; min-height: 20px; justify-content: flex-start; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 6px; }
+  .grid4 .b { margin: 0; min-height: 44px; }
+  .arch .b { border-radius: 99px 99px 6px 6px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin: 6px; }
+  .two .b { margin: 0; }
+  .wide { grid-template-columns: 1.5fr 1fr; }
+  .chips { display: flex; gap: 4px; margin: 6px; }
+  .chips span { padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); }
+  .chips span:first-child { background: var(--brand-dark); color: #fff; }
+  .sticky::after { content: "dính khi cuộn"; font-weight: 300; color: var(--ink-soft); }
+  .popup { margin: 14px 10px; border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 999px rgba(18,69,42,.35); }
+
+  .hero-idea { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+  .hero-idea svg { width: 100%; height: auto; border-radius: 14px; }
+  @media (max-width: 760px) { .hero-idea { grid-template-columns: 1fr; } }
+  .ask { margin-top: 56px; padding: 22px 24px; border-radius: 16px; background: var(--tint); }
+  .ask h2 { margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bảng thiết kế: Tươi Mát</h1>
+  <p class="lead">Quán nước bán online: sữa gạo lứt, sữa bắp matcha, bơ già dừa, rau má mủ dừa, trà sữa. Khách là người ở Q1, Q4, Q7, Nhà Bè muốn đặt một ly mát giao tận nơi. Việc chính của web: cho khách thấy món ngon, đọc nguyên liệu, rồi nhắn Zalo đặt. Xem và duyệt bảng này trước khi viết code.</p>
+
+  <h2>Bảng màu</h2>
+  <div class="swatches">
+    <div class="sw" style="--c:var(--paper)"><i></i><div><b>Nền trang · đá bào</b><code>#F2F7F1</code></div></div>
+    <div class="sw" style="--c:var(--ink)"><i></i><div><b>Chữ chính · lá rau má</b><code>#17321F</code></div></div>
+    <div class="sw" style="--c:var(--brand)"><i></i><div><b>Chủ đạo · nước rau má</b><code>#3FA34D</code></div></div>
+    <div class="sw" style="--c:var(--brand-deep)"><i></i><div><b>Nút, link</b><code>#23793A</code></div></div>
+    <div class="sw" style="--c:var(--brand-dark)"><i></i><div><b>Footer</b><code>#12452A</code></div></div>
+    <div class="sw" style="--c:var(--accent)"><i></i><div><b>Điểm nhấn · sữa bắp</b><code>#F3C341</code></div></div>
+  </div>
+  <p class="note"><b>Lý do:</b> "Tươi mát" là màu xanh của rau má, matcha và màu trắng của đá. Không dùng nền kem hay nền đen như nhiều web quán cà phê. Vàng sữa bắp chỉ dùng cho dải số liệu và nút đặt hàng, để mắt khách dừng đúng chỗ đó.</p>
+  <p class="note"><b>Màu riêng từng ly</b> (nền slide banner và nền ảnh sản phẩm). Mỗi danh mục mang màu của chính thức uống:</p>
+  <div class="cups">
+    <span style="--c:var(--c-rauma)">Rau má #4FAE5A</span>
+    <span style="--c:var(--c-matcha)">Matcha #8DB255</span>
+    <span style="--c:var(--c-gaolut)">Sữa hạt, gạo lứt #CFA97E</span>
+    <span style="--c:var(--c-trasua)">Trà sữa #B98058</span>
+    <span style="--c:var(--c-bo)">Bơ, dừa #B9CF6A</span>
+  </div>
+
+  <h2>Chữ</h2>
+  <div class="type">
+    <div class="t-meta">Tiêu đề: Coiny (nét tròn, mập như giọt nước) · Nội dung: Lexend 300/500 (rộng, dễ đọc trên điện thoại)</div>
+    <div class="t-hero">Rau má mủ dừa</div>
+    <div class="t-h2">Sản phẩm nổi bật</div>
+    <p class="t-body">Rau má xay mới mỗi sáng, lọc bỏ xác, thêm mủ dừa béo và ít đường. Uống lạnh ngon nhất trong 2 giờ sau khi giao. Kiểm tra dấu: ă â đ ê ô ơ ư, ấ ầ ẩ ẫ ậ, ứ ừ ử ữ ự.</p>
+  </div>
+
+  <h2>Điểm nhấn trang chủ: banner trượt theo danh mục</h2>
+  <div class="hero-idea">
+    <div>
+      <p class="lead" style="margin-top:0">Banner phủ kín màn hình. Mỗi slide là một danh mục: <b>cả nền đổi sang màu của thức uống đó</b>, tên danh mục viết thật to bên trái, ly nước minh hoạ bên phải.</p>
+      <p class="note">Chuyển động duy nhất: khi đổi slide, nước trong ly dâng lên từ đáy (0,8 giây). Tự trượt mỗi 5 giây, dừng khi rê chuột hoặc khi người dùng đã tắt hiệu ứng. Có chấm tròn và nút mũi tên để chọn; bấm "Xem các món" mở trang Sản phẩm đã lọc đúng danh mục.</p>
+      <p class="note">Chưa có ảnh thật nên mình vẽ ly minh hoạ bằng SVG. Có ảnh chụp thì thay vào là xong.</p>
+    </div>
+    <svg viewBox="0 0 420 260" aria-label="Phác thảo banner: nền xanh rau má, tên danh mục lớn bên trái, ly nước bên phải">
+      <rect width="420" height="260" fill="var(--c-rauma)"/>
+      <rect width="420" height="30" fill="#fff" opacity=".95"/>
+      <text x="16" y="20" font-family="Coiny" font-size="14" fill="var(--brand-dark)">Tươi Mát</text>
+      <text x="230" y="20" font-family="Lexend" font-size="9" fill="var(--ink-soft)">Về chúng tôi   Menu   Sản phẩm   Liên hệ</text>
+      <text x="26" y="110" font-family="Coiny" font-size="38" fill="#fff">Rau má</text>
+      <text x="26" y="148" font-family="Coiny" font-size="38" fill="#fff">mủ dừa</text>
+      <text x="28" y="172" font-family="Lexend" font-size="10" fill="#fff" opacity=".9">Xay mới mỗi sáng, giao lạnh trong 30 phút</text>
+      <rect x="28" y="186" width="96" height="26" rx="13" fill="var(--accent)"/>
+      <text x="76" y="203" text-anchor="middle" font-family="Lexend" font-size="10" fill="var(--ink)">Xem các món</text>
+      <!-- ly -->
+      <path d="M262 72 L352 72 L340 228 L274 228 Z" fill="#fff" opacity=".35"/>
+      <path d="M266 118 L348 118 L340 228 L274 228 Z" fill="#2F7F3A"/>
+      <path d="M266 118 Q307 128 348 118 L346 140 Q307 150 268 140 Z" fill="#F4F1E4" opacity=".9"/>
+      <rect x="300" y="38" width="8" height="120" rx="4" fill="var(--accent)" transform="rotate(10 304 98)"/>
+      <rect x="256" y="64" width="102" height="10" rx="5" fill="#fff" opacity=".7"/>
+      <circle cx="190" cy="242" r="4" fill="#fff"/><circle cx="204" cy="242" r="4" fill="#fff" opacity=".5"/><circle cx="218" cy="242" r="4" fill="#fff" opacity=".5"/><circle cx="232" cy="242" r="4" fill="#fff" opacity=".5"/>
+    </svg>
+  </div>
+
+  <h2>Thành phần</h2>
+  <div class="row">
+    <span class="btn btn--y">Nhắn Zalo đặt món</span>
+    <span class="btn btn--p">Xem tất cả sản phẩm</span>
+    <span class="btn btn--g">Gọi 0900 000 000</span>
+  </div>
+  <div class="row" style="margin-top:14px">
+    <span class="chip chip--on">Tất cả</span><span class="chip">Trà sữa</span><span class="chip">Sữa hạt</span><span class="chip">Rau má</span>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <clipPath id="cup"><path d="M28 44 H92 L83 168 Q82 174 76 174 H44 Q38 174 37 168 Z"/></clipPath>
+    </defs>
+  </svg>
+  <div class="pcards">
+    <div class="pcard"><div class="img" style="--bg:#EFDCC4">
+      <svg viewBox="0 0 120 180" role="img" aria-label="Ly sữa gạo lứt">
+        <rect x="64" y="2" width="7" height="70" rx="3.5" fill="#8A5A36" transform="rotate(12 67 40)"/>
+        <g clip-path="url(#cup)">
+          <rect x="0" y="40" width="120" height="140" fill="#fff" opacity=".45"/>
+          <rect x="0" y="62" width="120" height="120" fill="#D2A676"/>
+          <rect x="0" y="62" width="120" height="10" fill="#F4E6D2"/>
+          <rect x="0" y="146" width="120" height="30" fill="#9B6A40"/>
+          <g fill="#6E4524"><ellipse cx="46" cy="152" rx="4" ry="2"/><ellipse cx="60" cy="158" rx="4" ry="2" transform="rotate(30 60 158)"/><ellipse cx="73" cy="151" rx="4" ry="2" transform="rotate(-20 73 151)"/><ellipse cx="52" cy="165" rx="4" ry="2"/><ellipse cx="68" cy="166" rx="4" ry="2" transform="rotate(15 68 166)"/></g>
+          <rect x="40" y="86" width="16" height="16" rx="4" fill="#fff" opacity=".4" transform="rotate(-12 48 94)"/>
+          <rect x="62" y="104" width="15" height="15" rx="4" fill="#fff" opacity=".35" transform="rotate(18 69 111)"/>
+        </g>
+        <rect x="24" y="38" width="72" height="9" rx="4.5" fill="#fff" opacity=".9"/>
+        <path d="M33 52 L39 160" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </svg></div><b>Sữa gạo lứt</b><small>Sữa hạt</small></div>
+
+    <div class="pcard"><div class="img" style="--bg:#DDE9C6">
+      <svg viewBox="0 0 120 180" role="img" aria-label="Ly sữa bắp matcha, lớp matcha xanh trên lớp sữa bắp vàng">
+        <rect x="62" y="2" width="7" height="70" rx="3.5" fill="#2E6B2F" transform="rotate(10 65 40)"/>
+        <g clip-path="url(#cup)">
+          <rect x="0" y="40" width="120" height="140" fill="#fff" opacity=".45"/>
+          <rect x="0" y="58" width="120" height="60" fill="#78A43F"/>
+          <path d="M0 112 Q30 104 60 114 T120 110 V180 H0 Z" fill="#F3C341"/>
+          <path d="M0 132 Q30 126 60 134 T120 130 V180 H0 Z" fill="#F7D46A"/>
+          <rect x="0" y="58" width="120" height="7" fill="#B6D17C"/>
+          <rect x="44" y="78" width="15" height="15" rx="4" fill="#fff" opacity=".35" transform="rotate(14 51 85)"/>
+        </g>
+        <rect x="24" y="38" width="72" height="9" rx="4.5" fill="#fff" opacity=".9"/>
+        <path d="M33 52 L39 160" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </svg></div><b>Sữa bắp matcha</b><small>Sữa hạt</small></div>
+
+    <div class="pcard"><div class="img" style="--bg:#E7EEC6">
+      <svg viewBox="0 0 120 180" role="img" aria-label="Ly bơ già dừa, phủ kem dừa và dừa nạo">
+        <rect x="58" y="0" width="12" height="74" rx="6" fill="#5E7F2A" transform="rotate(8 64 40)"/>
+        <g clip-path="url(#cup)">
+          <rect x="0" y="40" width="120" height="140" fill="#fff" opacity=".45"/>
+          <rect x="0" y="66" width="120" height="114" fill="#A9C25A"/>
+          <path d="M0 96 Q20 90 40 98 T80 96 T120 94" stroke="#C4D77F" stroke-width="5" fill="none"/>
+          <path d="M0 136 Q25 130 50 138 T120 134" stroke="#93AE48" stroke-width="5" fill="none"/>
+          <rect x="0" y="50" width="120" height="20" fill="#FFF8E6"/>
+          <g fill="#fff" stroke="#E8DCC0" stroke-width=".8"><rect x="38" y="52" width="10" height="4" rx="2" transform="rotate(-20 43 54)"/><rect x="56" y="55" width="11" height="4" rx="2" transform="rotate(15 61 57)"/><rect x="72" y="51" width="9" height="4" rx="2" transform="rotate(-8 76 53)"/></g>
+        </g>
+        <rect x="24" y="38" width="72" height="9" rx="4.5" fill="#fff" opacity=".9"/>
+        <path d="M33 52 L39 160" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </svg></div><b>Bơ già dừa</b><small>Sinh tố</small></div>
+
+    <div class="pcard"><div class="img" style="--bg:#CFEACF">
+      <svg viewBox="0 0 120 180" role="img" aria-label="Ly rau má mủ dừa, lớp mủ dừa trắng chảy xuống nước rau má">
+        <rect x="64" y="2" width="7" height="70" rx="3.5" fill="#F3C341" transform="rotate(12 67 40)"/>
+        <g clip-path="url(#cup)">
+          <rect x="0" y="40" width="120" height="140" fill="#fff" opacity=".45"/>
+          <rect x="0" y="64" width="120" height="116" fill="#3E9B4F"/>
+          <path d="M0 64 H120 V76 Q108 76 106 90 Q104 98 100 86 Q96 76 84 78 Q72 80 70 96 Q68 104 64 92 Q60 80 48 78 Q38 77 36 88 Q34 96 30 84 Q26 76 0 76 Z" fill="#F6F2E2"/>
+          <rect x="46" y="112" width="16" height="16" rx="4" fill="#fff" opacity=".3" transform="rotate(-14 54 120)"/>
+          <rect x="66" y="132" width="14" height="14" rx="4" fill="#fff" opacity=".28" transform="rotate(20 73 139)"/>
+        </g>
+        <rect x="24" y="38" width="72" height="9" rx="4.5" fill="#fff" opacity=".9"/>
+        <path d="M33 52 L39 160" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </svg></div><b>Rau má mủ dừa</b><small>Rau má</small></div>
+  </div>
+  <p class="note">Thẻ sản phẩm: ảnh có đầu vòm như miệng ly nhìn nghiêng, nền là màu nhạt của chính thức uống, ly nước nằm sát đáy khung. Rê chuột thì ly hơi nghiêng như vừa được nhấc lên. Không viền, không bóng đổ. Bấm vào thẻ thì mở popup chi tiết.</p>
+  <p class="note">Hình ly ở đây là bản vẽ minh hoạ để thay chỗ trống. Khi có ảnh chụp thật, nên chụp ly trên nền trơn, cắt dọc tỉ lệ 4:5, để cùng phong cách với khung này.</p>
+
+  <h2>Khung từng trang</h2>
+  <p class="note">Vẽ lại theo đúng thứ tự khối trong ảnh phác thảo. Header và footer giống nhau ở mọi trang.</p>
+  <div class="pages">
+    <div class="page"><h3>Trang chủ</h3><p>Theo home_1.jpg</p><div class="frame">
+      <div class="b b--nav"><span>Tươi Mát</span><span>Về chúng tôi · Menu · Sản phẩm · Liên hệ</span></div>
+      <div class="b b--hero">Banner full màn hình<small>slide danh mục, tự trượt</small></div>
+      <div class="b b--title">Sản phẩm nổi bật</div>
+      <div class="grid4 arch"><div class="b">Sữa gạo lứt</div><div class="b">Sữa bắp matcha</div><div class="b">Bơ già dừa</div><div class="b">Rau má mủ dừa</div></div>
+      <div class="b b--title">Nguyên liệu đầu vào</div>
+      <div class="b">Logo Phúc Long · Luave · Rich · Matcha Nhật &nbsp; ‹ ›<br>(dải logo trượt ngang)</div>
+      <div class="b b--stat">20+ thức uống &nbsp;|&nbsp; 150+ đơn mỗi ngày</div>
+      <div class="b b--title">Phạm vi giao hàng</div>
+      <div class="two wide"><div class="b" style="min-height:60px">Google Maps</div><div class="b">Giao quanh Q1, Q4, Q7, Nhà Bè</div></div>
+      <div class="b b--foot">Footer: địa chỉ, giờ mở, Zalo, link chính sách</div>
+    </div></div>
+
+    <div class="page"><h3>Sản phẩm</h3><p>Theo product.jpg. Banner nhỏ hơn trang chủ (khoảng nửa màn hình) để thấy ngay sản phẩm.</p><div class="frame">
+      <div class="b b--nav"><span>Tươi Mát</span><span>Menu…</span></div>
+      <div class="b b--hero" style="min-height:70px">Slide các danh mục sản phẩm</div>
+      <div class="chips"><span>Tất cả</span><span>Trà sữa</span><span>Sữa hạt</span><span>Rau má</span></div>
+      <div class="grid4 arch"><div class="b">Trà sữa…</div><div class="b">Trà…</div><div class="b">Rau má đậu xanh</div><div class="b">Sữa hạt choco</div></div>
+      <div class="grid4 arch"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div></div>
+      <div class="b" style="background:none;justify-content:flex-end">[1] 2 3 … ›</div>
+      <div class="b b--foot">Footer</div>
+    </div></div>
+
+    <div class="page"><h3>Popup chi tiết</h3><p>Theo popup.jpg. Mở khi bấm sản phẩm, có link riêng (chia sẻ được). Đóng bằng nút ✕, phím Esc hoặc bấm ra ngoài.</p><div class="frame" style="padding:4px 0">
+      <div class="popup two"><div class="b" style="min-height:110px">Ảnh</div><div class="b" style="flex-direction:column;align-items:flex-start;text-align:left;gap:3px">
+        <b style="color:var(--ink)">Sữa bắp matcha</b>Nguyên liệu:<br>• bắp<br>• sữa ông Thọ<br>• bột matcha Nhật<br><span style="background:var(--accent);color:var(--ink);padding:2px 6px;border-radius:9px;margin-top:4px">Nhắn Zalo đặt món</span></div></div>
+    </div></div>
+
+    <div class="page"><h3>Về chúng tôi</h3><p>Theo about-us.jpg (ảnh chụp bị xoay ngang, mình đã xoay lại để đọc).</p><div class="frame">
+      <div class="b b--nav"><span>Tươi Mát</span><span>Menu…</span></div>
+      <div class="b b--title" style="justify-content:center;font-size:13px">Về chúng tôi</div>
+      <div class="two"><div class="b">Cửa hàng phục vụ online các món nước</div><div class="b" style="min-height:70px">Hình dạng slide</div></div>
+      <div class="two"><div class="b" style="min-height:70px">Hình</div><div class="b">Chúng tôi chọn nguyên liệu đầu vào ngon nhất, chất lượng nhất cho khách</div></div>
+      <div class="b b--foot">Footer</div>
+    </div></div>
+
+    <div class="page"><h3>Menu (mình đề xuất)</h3><p>Phác thảo chưa có trang này. Đề xuất: bảng giá toàn màn hình, nhóm món bên trái, món và giá ở giữa, ảnh lớn bên phải; cuộn để sang nhóm kế. Khác trang Sản phẩm ở chỗ có <b>giá</b> và xem nhanh cả quán.</p><div class="frame">
+      <div class="b b--nav"><span>Tươi Mát</span><span>Menu…</span></div>
+      <div class="two" style="grid-template-columns:.7fr 1fr 1fr"><div class="b" style="min-height:110px">Trà sữa<br>Sữa hạt<br>Rau má<br>Sinh tố</div><div class="b">Món · giá<br>Món · giá<br>Món · giá</div><div class="b" style="background:var(--c-trasua);color:#fff">Ảnh món</div></div>
+      <div class="b b--foot">Footer</div>
+    </div></div>
+
+    <div class="page"><h3>Liên hệ</h3><p>Ảnh quán trái, thông tin phải, bản đồ dưới. Không có form, khách nhắn Zalo hoặc gọi.</p><div class="frame">
+      <div class="b b--nav"><span>Tươi Mát</span><span>Menu…</span></div>
+      <div class="b b--title">Liên hệ</div>
+      <div class="two"><div class="b" style="min-height:70px">Ảnh quán</div><div class="b">Địa chỉ, SĐT, giờ mở<br>[Zalo] [Gọi] [Facebook]</div></div>
+      <div class="b" style="min-height:50px">Bản đồ + "Mở chỉ đường"</div>
+      <div class="b b--foot">Footer</div>
+    </div></div>
+
+    <div class="page"><h3>Chính sách</h3><p>Một trang, mở từ link ở footer: đặt hàng, giao hàng, đổi trả, thanh toán. Mục lục dính bên trái tự sáng theo mục đang đọc.</p><div class="frame">
+      <div class="b b--nav"><span>Tươi Mát</span><span>Menu…</span></div>
+      <div class="two" style="grid-template-columns:.6fr 1.4fr"><div class="b sticky" style="min-height:100px;flex-direction:column">Mục lục<br></div><div class="b" style="flex-direction:column">Đặt hàng: ① ② ③<br>Giao hàng: bảng phí theo quận<br>Đổi trả: ly đổ, sai món</div></div>
+      <div class="b b--foot">Footer</div>
+    </div></div>
+  </div>
+
+  <h2>Trên điện thoại</h2>
+  <ul class="note">
+    <li>Menu thành nút ☰. Header dính ở trên khi cuộn.</li>
+    <li>Banner: tên danh mục lên trên, ly nước xuống dưới; vuốt ngang để đổi slide.</li>
+    <li>Lưới sản phẩm 4 → 3 → 2 cột. Dải logo nguyên liệu vuốt ngang.</li>
+    <li>Popup thành tấm trượt từ dưới lên, ảnh trên, nguyên liệu dưới, nút Zalo luôn hiện ở đáy.</li>
+    <li>Phạm vi giao hàng: chữ trước, bản đồ sau.</li>
+  </ul>
+
+  <div class="ask">
+    <h2>Mình đã đoán mấy chỗ, nhờ bạn xem lại</h2>
+    <ul class="note">
+      <li>Tên quán: <b>Tươi Mát</b> (dòng đầu của header).</li>
+      <li>Danh mục ở trang Sản phẩm: chữ thứ ba khó đọc, mình đoán là <b>Sữa hạt</b>. Món "Trà sữa…", "Trà… thần" cũng chưa đọc rõ, mình sẽ đặt tên tạm.</li>
+      <li>Logo nguyên liệu "Luave": mình giữ đúng chữ như phác thảo.</li>
+      <li>Ảnh home_2.jpg và product.jpg là cùng một ảnh, mình hiểu đó là layout trang Sản phẩm.</li>
+      <li>Trang Menu và Chính sách là mình đề xuất thêm. Giá chỉ hiện ở trang Menu, không hiện trên thẻ sản phẩm.</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

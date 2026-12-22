@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "tuoi-mat", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5510", "--directory", "dist"], "port": 5510 },
+    { "name": "video-demo", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5511"], "port": 5511 }
+  ]
+}

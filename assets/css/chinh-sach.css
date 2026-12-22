@@ -1,0 +1,73 @@
+/* =========================================================
+   TRANG CHÍNH SÁCH: mục lục dính bên trái + nội dung bên phải
+   Màu/font lấy từ biến :root của website; giá trị sau dấu phẩy chỉ là dự phòng.
+   --csach-top: khoảng cách từ đỉnh màn hình tới mục lục dính
+   (= chiều cao menu cố định của website + 24px).
+   ========================================================= */
+.csach {
+  --csach-top: calc(var(--head-h, 0px) + 24px);
+  display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(24px, 5vw, 72px);
+  align-items: start; padding-block: clamp(32px, 5vw, 56px) clamp(56px, 8vw, 96px);
+}
+/* Bấm mục lục: tiêu đề mục không bị menu cố định che */
+.csach__sec { scroll-margin-top: calc(var(--csach-top) + 8px); }
+
+/* ---------- Mục lục ---------- */
+.csach__toc { min-width: 0; position: sticky; top: var(--csach-top); font-size: .875rem; }
+.csach__toc-title { font-weight: 700; margin: 0 0 10px; }
+.csach__toc a {
+  display: block; padding: 8px 0 8px 14px; border-left: 2px solid var(--line, #e5e5e5);
+  text-decoration: none; color: var(--ink-soft, #666); transition: color .15s, border-color .15s;
+}
+.csach__toc a:hover { color: var(--brand-deep, var(--brand, #c00)); }
+.csach__toc a[aria-current="true"] { color: var(--brand-deep, var(--brand, #c00)); border-left-color: var(--brand, #c00); font-weight: 600; }
+
+/* ---------- Nội dung ---------- */
+.csach__body { max-width: 68ch; min-width: 0; }
+.csach__body h1 { font-family: var(--display, inherit); font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.625rem); line-height: 1.08; margin: 0; }
+.csach__updated { margin: 8px 0 0; color: var(--ink-soft, #666); font-size: .875rem; }
+.csach__body h2 { font-family: var(--display, inherit); font-size: clamp(1.375rem, 1.2rem + .6vw, 1.625rem); line-height: 1.15; margin: 52px 0 0; }
+.csach__body p, .csach__body li { line-height: 1.7; }
+.csach__body p { margin: 14px 0 0; }
+.csach__body ul { margin: 12px 0 0; padding-left: 1.2em; }
+.csach__body ul li { margin-top: 6px; }
+.csach__body ul li::marker { color: var(--brand, #c00); }
+.csach__body a { color: var(--brand-deep, var(--brand, #c00)); font-weight: 600; text-underline-offset: 3px; }
+
+/* Quy trình: số tròn màu chủ đạo */
+.csach__steps { margin: 16px 0 0; padding: 0; list-style: none; counter-reset: cs; display: grid; gap: 14px; }
+.csach__steps li { counter-increment: cs; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; margin: 0; }
+.csach__steps li::before {
+  content: counter(cs); width: 40px; height: 40px; border-radius: 50%;
+  background: var(--brand, #c00); color: #fff; display: grid; place-items: center;
+  font-family: var(--display, inherit); font-weight: 800; font-size: 1.1rem;
+}
+.csach__steps li div { padding-top: 6px; }
+
+/* Bảng: cuộn ngang được trên điện thoại */
+.csach__table { margin-top: 16px; overflow-x: auto; border: 1px solid var(--line, #e5e5e5); border-radius: 14px; }
+.csach__table table { width: 100%; border-collapse: collapse; font-size: .875rem; min-width: 440px; }
+.csach__table th, .csach__table td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e5e5); vertical-align: top; }
+.csach__table tr:last-child td { border-bottom: 0; }
+.csach__table th { background: var(--tint, #f5f5f5); font-weight: 600; }
+
+.csach__note { margin-top: 20px; padding: 16px 20px; border-radius: 16px; background: var(--tint, #f5f5f5); }
+.csach__note p { margin: 0; }
+.csach__contact { margin-top: 44px; }
+
+/* ---------- Điện thoại & máy tính bảng: mục lục thành hàng nút ---------- */
+@media (max-width: 900px) {
+  .csach { grid-template-columns: minmax(0, 1fr); }
+  .csach__toc {
+    position: sticky; top: var(--head-h, 0px); z-index: 20; margin-inline: calc(-1 * var(--gutter, 16px));
+    padding: 10px var(--gutter, 16px); background: color-mix(in srgb, var(--paper, #fff) 94%, transparent); backdrop-filter: blur(8px);
+  }
+  .csach__toc-title { display: none; }
+  .csach__toc nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .csach__toc nav::-webkit-scrollbar { display: none; }
+  .csach__toc a { flex: none; border: 1.5px solid var(--line, #e5e5e5); border-radius: 999px; padding: 6px 14px; background: var(--surface, #fff); }
+  .csach__toc a[aria-current="true"] { border-color: var(--brand, #c00); background: var(--brand, #c00); color: #fff; }
+  .csach__sec { scroll-margin-top: calc(var(--head-h, 0px) + 72px); }
+}
+
+@media (prefers-reduced-motion: no-preference) { html:has(.csach) { scroll-behavior: smooth; } }
